@@ -79,15 +79,17 @@ begin
       btn <= '1'; wait for 300 us; btn <= '0'; frames(2);
     end;
     procedure expect(b, sh : integer; light : real; slot : integer; name : string) is
-      alias m is << signal .tb_logo.dut.match : std_logic >>;
-      alias s is << signal .tb_logo.dut.slot : unsigned(1 downto 0) >>;
+      variable want : std_logic_vector(6 downto 0);
     begin
       badge <= b; shift <= sh; dim <= light; frames(6);
-      if slot < 0 then
-        assert m = '0' report name & ": should be rejected" severity failure;
-      else
-        assert m = '1' and to_integer(s) = slot report name & ": wrong result" severity failure;
-      end if;
+      case slot is                      -- digit shown on the right of the display
+        when 0 => want := "1111001";    -- 1
+        when 1 => want := "0100100";    -- 2
+        when 2 => want := "0110000";    -- 3
+        when others => want := "0111111";  -- dash: rejected
+      end case;
+      wait until an = "1110"; wait for 1 us;
+      assert seg = want report name & ": wrong result" severity failure;
       report name & " ok";
     end;
   begin
