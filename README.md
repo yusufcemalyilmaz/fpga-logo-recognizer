@@ -1,6 +1,6 @@
 # FPGA Logo Recognizer (OV7670 + BASYS3)
 
-![test](https://github.com/zup3rtr4mp/fpga-logo-recognizer/actions/workflows/test.yml/badge.svg)
+![test](https://github.com/yusufcemalyilmaz/fpga-logo-recognizer/actions/workflows/test.yml/badge.svg)
 
 Hold a logo in front of the camera, press a button to teach it, and the FPGA recognises it from
 then on. Up to four logos, live VGA preview, everything in VHDL with no processor and no vendor IP.
