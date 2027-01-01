@@ -1,0 +1,12 @@
+name: test
+on: [push, pull_request]
+jobs:
+  ghdl:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ghdl
+      - run: |
+          ghdl -a --std=08 src/logo_pkg.vhd src/sccb_init.vhd src/ov7670_capture.vhd src/recognizer.vhd src/vga_preview.vhd src/logo_top.vhd sim/tb_logo.vhd
+          ghdl -e --std=08 tb_logo
+          ghdl -r --std=08 tb_logo
